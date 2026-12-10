@@ -24,7 +24,8 @@ LIMPO = RAIZ / "data" / "processed" / "vendas_limpas.csv"
 COR = "#257de0"
 NAO_TENHO = "— não tenho essa coluna —"
 
-load_dotenv(RAIZ / ".env")
+# override=True relê o .env a cada interação: salvou a chave, é só atualizar a página.
+load_dotenv(RAIZ / ".env", override=True)
 st.set_page_config(page_title="Data Pilot", page_icon="🧭", layout="wide")
 
 
@@ -230,10 +231,11 @@ def mostrar_chamadas(chamadas: list[dict]) -> None:
 def tela_conversa() -> None:
     st.title("💬 Converse com os dados")
     modelo = os.getenv("OPENROUTER_MODEL") or agente.MODELO_PADRAO
-    if not os.getenv("OPENROUTER_API_KEY"):
+    chave = os.getenv("OPENROUTER_API_KEY", "").strip()
+    if not chave or chave == "coloque-sua-chave-aqui":
         st.warning(
             "Falta a chave do OpenRouter. Copie `.env.example` para `.env`, coloque sua chave em "
-            "`OPENROUTER_API_KEY` e reinicie o app."
+            "`OPENROUTER_API_KEY`, salve o arquivo e atualize esta página."
         )
         st.stop()
     st.caption(f"Modelo: `{modelo}` · as respostas usam só as ferramentas de métricas, os mesmos números do painel.")
