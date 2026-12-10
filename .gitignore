@@ -1,0 +1,15 @@
+# segredos: só o .env.example vai para o repositório
+.env
+
+# ambiente e caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# arquivo limpo gerado pelo app ao rodar
+data/processed/
+
+# configuração local do editor
+.claude/
