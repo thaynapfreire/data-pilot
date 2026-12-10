@@ -96,6 +96,8 @@ pip install -r requirements.txt
 
 O `.env` está no `.gitignore` e nunca vai para o repositório. O painel funciona sem chave; só a conversa precisa dela.
 
+**Cada pessoa usa a própria chave.** Quem clonar o projeto precisa criar o próprio `.env` com uma chave do OpenRouter. Além disso, o arquivo `.streamlit/config.toml` faz o app aceitar acesso só do próprio computador (`localhost`), para que ninguém na mesma rede Wi-Fi use o chat com a sua chave.
+
 ### Rodar o app
 
 O app é Streamlit, então roda com `streamlit run`, e não como um script Python comum:

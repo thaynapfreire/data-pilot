@@ -1,0 +1,7 @@
+[server]
+# Só aceita acesso do próprio computador. Sem isso, outras pessoas na mesma
+# rede Wi-Fi poderiam abrir o app e usar o chat com a sua chave do OpenRouter.
+address = "localhost"
+
+[browser]
+gatherUsageStats = false
