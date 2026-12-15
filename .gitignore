@@ -9,7 +9,7 @@ __pycache__/
 .pytest_cache/
 
 # arquivo limpo gerado pelo app ao rodar
-data/processed/
+vendas_limpas.csv
 
 # configuração local do editor
 .claude/

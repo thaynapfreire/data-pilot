@@ -8,7 +8,7 @@ A base sai "suja" de propósito, como uma planilha real:
 Assim a etapa de limpeza tem trabalho de verdade.
 
 Uso:
-    python scripts/gerar_base_exemplo.py
+    python dados_exemplo/gerar_base.py
 """
 
 from pathlib import Path
@@ -20,7 +20,7 @@ SEMENTE = 42
 TOTAL_PEDIDOS = 2400
 TOTAL_CLIENTES = 380
 DUPLICADAS = 60
-SAIDA = Path(__file__).resolve().parents[1] / "dados_exemplo" / "sales.csv"
+SAIDA = Path(__file__).resolve().parent / "sales.csv"
 
 CIDADES = [
     ("São Paulo", "SP", 0.22),
