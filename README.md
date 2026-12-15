@@ -99,5 +99,5 @@ Todas aceitam `categoria`, `data_inicio` e `data_fim`.
 ## Limitações
 
 - O modo IA foi testado com respostas simuladas do OpenRouter (veja `test_datapilot.py`), ainda não com um modelo real.
-- O modo local só entende perguntas com as palavras que ele conhece, e filtra apenas por categoria, mês e trimestre (do ano mais recente da base).
+- O modo local só entende perguntas com as palavras que ele conhece, e filtra apenas por categoria, mês e trimestre (do ano mais recente da base). Se a pergunta cita algo fora disso, como uma categoria que não existe, ele avisa em vez de calcular.
 - O modelo gratuito tem limite de uso e varia de velocidade. Ao trocar de modelo, confira no OpenRouter se ele aceita chamada de ferramentas.

@@ -5,6 +5,7 @@ Nos dois casos quem calcula é o Python, com as funções de dados.py.
 
 import json
 import os
+import re
 
 import pandas as pd
 import requests
@@ -60,6 +61,11 @@ FERRAMENTAS = {
 MESES = ["janeiro", "fevereiro", "marco", "abril", "maio", "junho",
          "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
 TRIMESTRES = ["primeiro trimestre", "segundo trimestre", "terceiro trimestre", "quarto trimestre"]
+
+# Palavras que podem vir depois de "em", "de", "na"... sem ser um filtro.
+COMUNS = """a o as os um uma cada todo todos toda todas meu meus minha minhas nosso nossa
+ano mes meses trimestre periodo categoria categorias media total valor dinheiro
+venda vendas compra compras pedido pedidos cliente clientes produto produtos loja planilha base dados""".split()
 
 
 def executar(nome, filtros, vendas):
@@ -162,10 +168,33 @@ def achar_filtros(pergunta, vendas):
     return filtros
 
 
+def achar_desconhecida(pergunta, vendas):
+    """Devolve a palavra que parece um filtro, mas não é categoria, mês nem trimestre da base."""
+    conhecidas = " ".join([*COMUNS, *MESES, *TRIMESTRES, *map(dados.sem_acento, vendas["categoria"].unique())]).split()
+    anos = vendas["data"].dt.year.unique()
+    if len(anos) == 1:
+        conhecidas.append(str(anos[0]))
+    das_ferramentas = [palavra for item in FERRAMENTAS.values() for palavra in item[3]]
+
+    for palavra in re.findall(r"\b(?:em|de|da|do|das|dos|na|no|nas|nos|categoria)\s+(?=(\w+))", pergunta):
+        if palavra not in conhecidas and not any(trecho in palavra for trecho in das_ferramentas):
+            return palavra
+    return None
+
+
 def responder_local(pergunta, vendas):
     pergunta = dados.sem_acento(pergunta).replace("?", " ").replace(",", " ")
     for nome, (_, _, descricao, palavras) in FERRAMENTAS.items():
         if any(palavra in pergunta for palavra in palavras):
+            # Melhor avisar do que mostrar o total como se fosse a resposta.
+            desconhecida = achar_desconhecida(pergunta, vendas)
+            if desconhecida:
+                categorias = ", ".join(sorted(vendas["categoria"].unique())[:30])
+                return (
+                    f"Não encontrei **{desconhecida}** nos filtros desta base, então não calculei. "
+                    f"Posso filtrar por mês, trimestre ou categoria: {categorias}.",
+                    [],
+                )
             saida = executar(nome, achar_filtros(pergunta, vendas), vendas)
             resultado, filtros = saida["resultado"], saida["filtros"]
             if isinstance(resultado, dict):

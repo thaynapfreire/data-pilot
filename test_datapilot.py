@@ -63,6 +63,17 @@ def test_modo_local_aplica_filtro(vendas):
     assert "R$ 200,00" in texto
 
 
+@pytest.mark.parametrize("pergunta", [
+    "E quanto vendemos em Brinquedos?",
+    "Qual o ticket médio da categoria Brinquedos?",
+    "Qual a receita de 2024?",
+])
+def test_filtro_que_nao_existe_avisa_em_vez_de_mostrar_o_total(vendas, pergunta):
+    texto, consultas = chat.responder_local(pergunta, vendas)
+    assert "Não encontrei" in texto and "R$" not in texto
+    assert consultas == []
+
+
 def test_pergunta_desconhecida_nao_inventa(vendas):
     assert chat.responder_local("Vai chover amanhã?", vendas)[1] == []
 
