@@ -11,6 +11,8 @@ Projeto do desafio Data Pilot da DIO, feito com pandas, Streamlit, Plotly e Open
 - **📊 Painel**: receita total, pedidos, ticket médio, clientes únicos, taxa de cancelamento e receita média por cliente, com receita por mês e os 5 locais que mais vendem. Tem filtro de categoria e de período.
 - **💬 Conversa**: perguntas como "qual a receita do quarto trimestre?". Abaixo de cada resposta, o app mostra qual ferramenta foi usada e o que ela devolveu.
 
+![Painel do Data Pilot com a base de exemplo](docs/prints/painel.png)
+
 ## A conversa tem dois modos
 
 | Modo | Quando | Quem escolhe a ferramenta |
