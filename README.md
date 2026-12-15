@@ -22,6 +22,10 @@ Projeto do desafio Data Pilot da DIO, feito com pandas, Streamlit, Plotly e Open
 
 Nos dois, quem calcula é o Python, com as mesmas funções do painel. O modo em uso aparece na tela.
 
+![Conversa respondida no modo local, com a ferramenta usada aberta](docs/prints/conversa.png)
+
+*Conversa no modo local: a pergunta aciona a função `receita_total`, e o painel abaixo mostra o que ela devolveu.*
+
 ## Como o código está organizado
 
 | Arquivo | O que faz |
@@ -94,5 +98,6 @@ Todas aceitam `categoria`, `data_inicio` e `data_fim`.
 
 ## Limitações
 
+- O modo IA foi testado com respostas simuladas do OpenRouter (veja `test_datapilot.py`), ainda não com um modelo real.
 - O modo local só entende perguntas com as palavras que ele conhece, e filtra apenas por categoria, mês e trimestre (do ano mais recente da base).
 - O modelo gratuito tem limite de uso e varia de velocidade. Ao trocar de modelo, confira no OpenRouter se ele aceita chamada de ferramentas.
