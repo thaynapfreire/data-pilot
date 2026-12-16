@@ -6,6 +6,8 @@ Painel de vendas em Python que também conversa: você pergunta em português e 
 
 Projeto do desafio Data Pilot da DIO, feito com pandas, Streamlit, Plotly e OpenRouter.
 
+**Também nesta pasta:** [Data Pilot com dados públicos do IBAMA](ibama/README.md), a mesma ideia aplicada a autos de infração ambiental, sem dados pessoais no repositório.
+
 ## O que o app faz
 
 - **📊 Painel**: receita total, pedidos, ticket médio, clientes únicos, taxa de cancelamento e receita média por cliente, com receita por mês e os 5 locais que mais vendem. Tem filtro de categoria e de período.

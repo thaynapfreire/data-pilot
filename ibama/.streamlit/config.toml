@@ -1,0 +1,15 @@
+[server]
+# Só aceita acesso do próprio computador. Sem isso, outras pessoas na mesma
+# rede Wi-Fi poderiam abrir o app e usar o chat com a sua chave do OpenRouter.
+address = "localhost"
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "dark"
+# A mesma paleta dos gráficos no lugar do vermelho padrão: botões, filtros e ícones da conversa.
+primaryColor = "#257de0"
+blueColor = "#257de0"
+redColor = "#257de0"
+orangeColor = "#8dbdf0"
