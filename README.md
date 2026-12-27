@@ -60,8 +60,6 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Abra `http://localhost:8501`. O app já começa com a base de exemplo e a conversa em modo local.
-
 ### Ligar a IA (opcional)
 
 1. Crie uma chave em [openrouter.ai/keys](https://openrouter.ai/keys).
